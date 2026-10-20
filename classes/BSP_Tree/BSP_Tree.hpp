@@ -1,7 +1,7 @@
 #include "classes/BSP_Node/BSP_Node.hpp"
+#include <stevensMathLib.h>
 #include <vector>
 #include <algorithm>
-#include <random>
 
 #pragma once
 
@@ -101,8 +101,9 @@ public:
         //Get all of the leaf nodes in the BSP tree
         std::vector<BSP_Node*> leafNodes = getLeafNodes();
 
-        //Randomly shuffle the leaf nodes and return the first 'count' nodes
-        std::shuffle(leafNodes.begin(), leafNodes.end(), std::mt19937{ std::random_device{}() });
+        //Randomly shuffle the leaf nodes and return the first 'count' nodes. Uses stevensMathLib's shared
+        //engine and portable shuffle so a seeded tree picks the same leaves on every platform.
+        stevensMathLib::shuffle(leafNodes.begin(), leafNodes.end());
         leafNodes.resize(std::min(count, static_cast<int>(leafNodes.size())));
         return leafNodes;
     }
